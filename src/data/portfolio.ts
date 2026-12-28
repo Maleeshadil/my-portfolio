@@ -3,15 +3,65 @@ import { Project, SkillCategory, Certification, Badge } from "../types";
 export const projects: Project[] = [
   {
     id: 1,
+    title: "Sri Lanka Tour Net (Client-Based Live Project)",
+    description:
+      "Developed a dynamic tourism website promoting Sri Lanka's attractions, enabling users to explore destinations, book tours, and access travel resources.",
+    image: "/projects/Sri-Lanka-Tour-Net.png",
+    techStack: [
+      "Laravel",
+      "MySQL",
+      "JavaScript",
+      "CSS",
+      "PHP",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    githubUrl: "https://www.srilankatournet.lk/",
+  },
+  {
+    id: 2,
+    title: "MBH POS System (Client-Based Live Project)",
+    description:
+      "Collaborated within a development team to design, develop, test, and deliver a customised Point of Sale (POS) and Inventory Management System based on real client requirements.",
+    image: "/projects/MBH-POS-SYSTEM.png",
+    techStack: [
+      "Django",
+      "SQLite",
+      "HTML",
+      "JavaScript",
+      "CSS",
+      "Tailwind CSS",
+    ],
+    githubUrl: "",
+  },
+  {
+    id: 3,
+    title: "TECH ZONE E-Commerce Website",
+    description:
+      "Developed a responsive full-stack e-commerce application featuring product browsing, search, filtering, shopping cart, and checkout functionality.",
+    image: "/projects/TECH-ZONE-E-COMMERCE-WEBSITE.png",
+    techStack: [
+      "React",
+      "Tailwind CSS",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    githubUrl: "https://tech-zone-phi.vercel.app/",
+  },
+  {
+    id: 4,
     title: "Velvet Vogue Clothing Store",
     description:
-      "A multi-page online clothing store providing a seamless shopping experience for trendy casualwear and formal wear.",
+      "Developed a multi-page online clothing store providing a seamless shopping experience for trendy casualwear and formal wear.",
     image: "/projects/Velvet-Vogue.jpeg",
     techStack: [
       "HTML",
       "CSS",
-      "JavaSript + JQuery",
-      "Ajax",
+      "JavaScript",
+      "jQuery",
+      "AJAX",
       "MySQL",
       "PHP",
       "Bootstrap",
@@ -19,49 +69,21 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Maleeshadil/VelvetVogueWebsite.git",
   },
   {
-    id: 2,
-    title: "To-Do-App",
-    description:
-      "Full-stack web application to manage personal tasks with features for adding, updating, deleting, and tracking task status.",
-    image: "/projects/To-Do-App.jpg",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    githubUrl: "https://github.com/Maleeshadil/To-Do-App.git",
-  },
-  {
-    id: 3,
-    title: "Simple Billing System ",
-    description:
-      "A web-based billing system that generates bill slips by entering a product ID and the quantity of products.",
-    image: "/projects/Billing-System.png",
-    techStack: [
-      "HTML",
-      "CSS",
-      "JavaSript + JQuery",
-      "Ajax",
-      "MySQL",
-      "PHP",
-      "Bootstrap",
-    ],
-    githubUrl: "https://github.com/Maleeshadil/BillingSystem.git",
-  },
-  {
-    id: 4,
-    title: "Database system for Quiet Attic Films",
-    description:
-      "Windows Forms application for Quiet Attic Films, a film production company, to streamline management and storage of production details",
-    image: "/projects/Quiet-Attic-Films.jpeg",
-    techStack: ["C#", "SQL Server", "Windows Forms"],
-    githubUrl: "https://github.com/Maleeshadil/NewQuiteAtticFilmProduction.git",
-  },
-  {
     id: 5,
-    title: "Payroll Management System",
+    title: "Skills and Resource Management System",
     description:
-      "Windows Forms app for a toy company to manage payroll and calculate employee salaries accurately and efficiently.",
-    image: "/projects/Payroll-System.jpeg",
-    techStack: ["C#", "SQL Server", "Windows Forms"],
+      "Developed a full-stack web application to manage employee skills and allocate resources to projects efficiently.",
+    image: "/projects/Skill-resource-management-system.png",
+    techStack: [
+      "React",
+      "MySQL",
+      "Express",
+      "Node.js",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
     githubUrl:
-      "https://github.com/Maleeshadil/GrifindoToysPayrollSystemWinForm.git",
+      "https://github.com/Maleeshadil/skills-and-resource-managemnt-system.git",
   },
   {
     id: 6,
@@ -83,9 +105,55 @@ export const projects: Project[] = [
   },
   {
     id: 7,
+    title: "To-Do App",
+    description:
+      "Developed a full-stack task management application with features for adding, updating, deleting, and tracking tasks.",
+    image: "/projects/To-Do-App.jpg",
+    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    githubUrl: "https://github.com/Maleeshadil/To-Do-App.git",
+  },
+  {
+    id: 8,
+    title: "Payroll Management System",
+    description:
+      "Developed a Windows Forms application to manage employee payroll and calculate salaries accurately and efficiently.",
+    image: "/projects/Payroll-System.jpeg",
+    techStack: ["C#", "SQL Server", "Windows Forms"],
+    githubUrl:
+      "https://github.com/Maleeshadil/GrifindoToysPayrollSystemWinForm.git",
+  },
+  {
+    id: 9,
+    title: "Quiet Attic Films Database System",
+    description:
+      "Developed a Windows Forms application to streamline the management and storage of film production details.",
+    image: "/projects/Quiet-Attic-Films.jpeg",
+    techStack: ["C#", "SQL Server", "Windows Forms"],
+    githubUrl: "https://github.com/Maleeshadil/NewQuiteAtticFilmProduction.git",
+  },
+  {
+    id: 10,
+    title: "Simple Billing System",
+    description:
+      "Developed a web-based billing system that generates bill slips using product IDs and quantities.",
+    image: "/projects/Billing-System.png",
+    techStack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "jQuery",
+      "AJAX",
+      "MySQL",
+      "PHP",
+      "Bootstrap",
+    ],
+    githubUrl: "https://github.com/Maleeshadil/BillingSystem.git",
+  },
+  {
+    id: 11,
     title: "My Personal Portfolio Website",
     description:
-      "A responsive portfolio website built to showcase my projects, skills, and experience as a software developer.",
+      "Built a responsive portfolio website to showcase my projects, technical skills, and experience as a software developer.",
     image: "/projects/Portfolio.png",
     techStack: [
       "React",
@@ -95,40 +163,6 @@ export const projects: Project[] = [
       "Framer Motion",
     ],
     githubUrl: "https://github.com/Maleeshadil/my-portfolio.git",
-  },
-  {
-    id: 8,
-    title: "Skills-And-Resource-Management-System",
-    description:
-      "Full-stack web app for a consultancy/tech agency to manage employee skills and match them to projects, optimizing team allocation.",
-    image: "/projects/Skill-resource-management-system.png",
-    techStack: [
-      "React",
-      "MySQL",
-      "Express",
-      "Node.js",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
-    githubUrl:
-      "https://github.com/Maleeshadil/skills-and-resource-managemnt-system.git",
-  },
-  {
-    id: 9,
-    title: "Sri Lanka Tour Net-(Client Based Team Project)",
-    description:
-      "A dynamic tourism website promoting Sri Lanka's attractions, enabling users to explore destinations, book tours, and access travel resources.",
-    image: "/projects/Sri-Lanka-Tour-Net.png",
-    techStack: [
-      "Laravel",
-      "MySQL",
-      "JavaScript",
-      "CSS",
-      "PHP",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
-    githubUrl: "https://www.srilankatournet.lk/",
   },
 ];
 
