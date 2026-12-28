@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Section } from "../ui/Section";
+import { Section, SectionHeader } from "../ui/Section";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
 import { sendEmail } from "../../utils/emailjs";
-import { fadeInUp, fadeInLeft, fadeInRight } from "../../utils/animations";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { fadeInLeft, fadeInRight } from "../../utils/animations";
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { ContactForm } from "../../types";
 import { socialLinks } from "../../data/scoilMediaLinks";
+
 export const Contact = () => {
   const [formData, setFormData] = useState<ContactForm>({
     name: "",
@@ -61,125 +62,121 @@ export const Contact = () => {
     {
       icon: MapPin,
       label: "Location",
-      value: "Ratnpura, Sri Lanka",
-      href: "#",
+      value: "Ratnapura, Sri Lanka",
+      href: undefined,
     },
   ];
 
-
-
   return (
-    <Section id="contact" className="bg-gray-900/50">
-      <motion.div className="text-center mb-16" {...fadeInUp}>
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-          Get In <span className="text-blue-400">Touch</span>
-        </h2>
-        <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-          Let's discuss your project or just say hello. I'm always open to new
-          opportunities.
-        </p>
-      </motion.div>
+    <Section id="contact">
+      <SectionHeader
+        eyebrow="Contact"
+        title="Get In"
+        accent="Touch"
+        subtitle="Have a project in mind or want to discuss an opportunity? Feel free to reach out."
+      />
 
-      <div className="grid lg:grid-cols-2 gap-12">
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Contact Info */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 ,delay:0.2}}
-          viewport={{ once: true }}
-        >
-          <div className="space-y-6 mb-8">
-            {contactInfo.map((info) => (
-              <Card key={info.label} className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-blue-500/20 rounded-lg">
-                    <info.icon size={24} className="text-blue-400" />
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold">{info.label}</h3>
+        <motion.div {...fadeInLeft} className="lg:col-span-5 space-y-4">
+          {contactInfo.map((info) => (
+            <Card key={info.label} className="p-5">
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-400 shrink-0">
+                  <info.icon size={22} />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                    {info.label}
+                  </h3>
+                  {info.href ? (
                     <a
                       href={info.href}
-                      className="text-gray-300 hover:text-blue-400 transition-colors"
+                      className="text-sm sm:text-base font-medium text-white hover:text-blue-400 transition-colors break-all"
                     >
                       {info.value}
                     </a>
-                  </div>
+                  ) : (
+                    <p className="text-sm sm:text-base font-medium text-white">
+                      {info.value}
+                    </p>
+                  )}
                 </div>
-              </Card>
-            ))}
-          </div>
+              </div>
+            </Card>
+          ))}
 
-          <Card className="p-6">
-            <h3 className="text-white font-semibold mb-4">Follow Me</h3>
-            <div className="flex gap-4">
+          <Card hover={false} className="p-5 sm:p-6">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4">
+              Connect With Me
+            </h3>
+            <div className="flex flex-wrap gap-3">
               {socialLinks.map((social) => (
-                <motion.a
+                <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 bg-blue-500/20 rounded-lg text-blue-400 hover:bg-blue-500/30 transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
+                  aria-label={social.label}
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
                   <social.icon />
-                </motion.a>
+                </a>
               ))}
             </div>
           </Card>
         </motion.div>
 
         {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay:0.4 }}
-          viewport={{ once: true }}
-        >
-          <Card className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-white font-medium mb-2"
-                >
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Your full name"
-                />
-              </div>
+        <motion.div {...fadeInRight} className="lg:col-span-7">
+          <Card hover={false} className="p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-slate-200 mb-2"
+                  >
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="w-full min-h-[46px] px-4 py-2.5 bg-slate-950/70 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
+                    placeholder="Your full name"
+                  />
+                </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-white font-medium mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="your.email@example.com"
-                />
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-slate-200 mb-2"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="w-full min-h-[46px] px-4 py-2.5 bg-slate-950/70 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
+                    placeholder="you@example.com"
+                  />
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-white font-medium mb-2"
+                  className="block text-sm font-medium text-slate-200 mb-2"
                 >
                   Message
                 </label>
@@ -190,25 +187,35 @@ export const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                  placeholder="Your message here..."
+                  className="w-full px-4 py-3 bg-slate-950/70 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y transition-shadow"
+                  placeholder="Tell me about your project or opportunity..."
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full"
+                disabled={isSubmitting}
+              >
+                <Send size={18} />
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
 
-              {submitStatus === "success" && (
-                <p className="text-green-400 text-center">
-                  Message sent successfully!
-                </p>
-              )}
-              {submitStatus === "error" && (
-                <p className="text-red-400 text-center">
-                  Failed to send message. Please try again.
-                </p>
-              )}
+              <div aria-live="polite" className="min-h-[24px]">
+                {submitStatus === "success" && (
+                  <p className="flex items-center justify-center gap-2 text-emerald-400 text-sm font-medium">
+                    <CheckCircle2 size={16} />
+                    Message sent successfully! I&apos;ll get back to you soon.
+                  </p>
+                )}
+                {submitStatus === "error" && (
+                  <p className="flex items-center justify-center gap-2 text-rose-400 text-sm font-medium">
+                    <AlertCircle size={16} />
+                    Failed to send message. Please try again or email directly.
+                  </p>
+                )}
+              </div>
             </form>
           </Card>
         </motion.div>

@@ -2,7 +2,6 @@ import { useState, type ComponentType } from "react";
 import {
   Code2,
   Database,
-  Brain,
   Wrench,
   Globe,
   Server,
@@ -10,9 +9,13 @@ import {
   GitBranch,
   Palette,
   Monitor,
+  LayoutGrid,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { skillCategories } from "../../data/portfolio";
+import { Section, SectionHeader } from "../ui/Section";
 
-const skillIcons: Record<string, ComponentType<any>> = {
+const skillIcons: Record<string, ComponentType<{ size?: number; className?: string }>> = {
   "HTML5/CSS3": Globe,
   JavaScript: Code2,
   React: Code2,
@@ -24,32 +27,27 @@ const skillIcons: Record<string, ComponentType<any>> = {
   Laravel: Server,
   PHP: Server,
   Java: Code2,
+  Python: Code2,
   "C#": Code2,
   MongoDB: Database,
   MySQL: Database,
   Firebase: Database,
   "RESTful APIs": Server,
-  "TMDB API Integration": Server,
   "Git/GitHub": GitBranch,
   "Visual Studio Code": Code2,
   "Android Studio": Smartphone,
   Postman: Wrench,
-  "Agile/Scrum": Wrench,
 };
 
-import { skillCategories } from "../../data/portfolio";
-import { motion } from "framer-motion";
-import { fadeInUp, fadeInLeft, fadeInRight } from "../../utils/animations";
-
-
 const categories = [
+  { id: "all", name: "All Skills", icon: LayoutGrid },
   { id: "frontend", name: "Frontend", icon: Globe },
   { id: "backend", name: "Backend", icon: Server },
   { id: "tools", name: "Tools", icon: Wrench },
 ];
 
 export const SkillsSection = () => {
-  const [activeCategory, setActiveCategory] = useState("frontend");
+  const [activeCategory, setActiveCategory] = useState("all");
 
   const skills = skillCategories.flatMap((category) => category.skills);
 
@@ -57,175 +55,156 @@ export const SkillsSection = () => {
     (skill) => activeCategory === "all" || skill.category === activeCategory
   );
 
-    return (
-      <motion.div>
-        <section id="skills" className="py-24 px-4 relative ">
-          <div className="container mx-auto max-w-6xl">
-            <motion.div {...fadeInUp}>
-              {/* Header */}
-              <div className="text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                  My <span className="text-blue-400">Skills</span>
-                </h2>
-                <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-                  Here are the technologies and tools I work with to bring ideas
-                  to life
-                </p>
-                <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
-              </div>
-            </motion.div>
+  return (
+    <Section id="skills">
+      <SectionHeader
+        eyebrow="Tech Stack"
+        title="My"
+        accent="Skills"
+        subtitle="Technologies, frameworks, and tools I use to design and build reliable software."
+      />
 
-            {/* Category Sidebar Navigation */}
-            <div className="flex flex-col lg:flex-row gap-8">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 ,delay:0.2}}
-                viewport={{ once: true }}
+      {/* Mobile & Tablet Horizontal Filter Pills */}
+      <div
+        role="tablist"
+        aria-label="Skill categories"
+        className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6"
+      >
+        {categories.map((category) => {
+          const IconComponent = category.icon;
+          const count =
+            category.id === "all"
+              ? skills.length
+              : skills.filter((s) => s.category === category.id).length;
+          const isActive = activeCategory === category.id;
+
+          return (
+            <button
+              key={category.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveCategory(category.id)}
+              className={`min-h-[42px] px-4 py-2 rounded-full text-sm font-medium inline-flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+                isActive
+                  ? "bg-blue-600 text-white shadow-lg shadow-blue-600/25"
+                  : "bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white"
+              }`}
+            >
+              <IconComponent size={16} />
+              <span>{category.name}</span>
+              <span
+                className={`text-xs font-mono px-1.5 py-0.5 rounded-full ${
+                  isActive ? "bg-white/20 text-white" : "bg-slate-800 text-slate-400"
+                }`}
               >
-                {/* Sidebar */}
-                <div className="lg:w-64 flex-shrink-0">
-                  <div className="bg-gradient-to-b from-gray-800/70 via-gray-800/50 to-gray-900/70 rounded-3xl p-6 shadow-xl border border-border sticky top-8">
-                    <h3 className="text-lg font-bold mb-6 text-amber-50 flex items-center gap-2">
-                      <Code2 size={20} className="text-primary" />
-                      Categories
-                    </h3>
-                    <nav className="space-y-2">
-                      {categories.map((category) => {
-                        const IconComponent = category.icon;
-                        const count =
-                          category.id === "all"
-                            ? skills.length
-                            : skills.filter((s) => s.category === category.id)
-                                .length;
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-                        return (
-                          <button
-                            key={category.id}
-                            onClick={() => setActiveCategory(category.id)}
-                            className={`
-                        cursor-pointer w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left
-                        transition-all duration-300 group relative overflow-hidden
-                        ${
-                          activeCategory === category.id
-                            ? "bg-primary text-white shadow-lg shadow-primary/20"
-                            : "bg-transparent text-amber-50 hover:bg-muted/50"
-                        }
-                      `}
-                          >
-                            <IconComponent
-                              size={18}
-                              className={`
-                          transition-transform duration-300 group-hover:scale-110
-                          ${
-                            activeCategory === category.id
-                              ? "text-white"
-                              : "text-primary"
-                          }
-                        `}
-                            />
-                            <span className="font-medium flex-1">
-                              {category.name}
-                            </span>
-                            <span
-                              className={`
-                          text-xs px-2 py-1 rounded-full font-bold
-                          ${
-                            activeCategory === category.id
-                              ? "bg-white/20 text-white"
-                              : "bg-primary/10 text-primary"
-                          }
-                        `}
-                            >
-                              {count}
-                            </span>
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        {/* Desktop Sticky Sidebar */}
+        <aside className="hidden lg:block w-64 shrink-0 sticky top-24">
+          <div className="bg-slate-900/75 backdrop-blur-md rounded-2xl p-5 border border-slate-800/90 shadow-xl">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2 px-2">
+              <Code2 size={16} className="text-blue-400" />
+              Categories
+            </h3>
+            <div role="tablist" aria-label="Skill categories" className="space-y-1.5">
+              {categories.map((category) => {
+                const IconComponent = category.icon;
+                const count =
+                  category.id === "all"
+                    ? skills.length
+                    : skills.filter((s) => s.category === category.id).length;
+                const isActive = activeCategory === category.id;
 
-                            {/* Active indicator */}
-                            {activeCategory === category.id && (
-                              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-white rounded-r-full"></div>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </nav>
-                  </div>
-                </div>
-              </motion.div>
-              
-              {/* Skills Cards Grid */}
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="flex-1"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {filteredSkills.map((skill, index) => {
-                    const IconComponent = skillIcons[skill.name] || Code2;
-
-                    return (
-                      <div
-                        key={index}
-                        className="group relative bg-gradient-to-b from-gray-800/70 via-gray-800/50 to-gray-900/7 rounded-2xl p-6 shadow-lg border border-border
-                             hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500
-                             hover:-translate-y-2 hover:border-primary/20"
-                        style={{
-                          animationDelay: `${index * 50}ms`,
-                        }}
-                      >
-                        {/* Skill Header */}
-                        <div className="flex items-start gap-4 mb-4">
-                          <div className="p-3 rounded-xl bg-gray-700 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                            <IconComponent
-                              size={24}
-                              className="text-primary group-hover:text-white transition-colors duration-300"
-                            />
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="font-bold text-gray-300  group-hover:text-primary transition-colors duration-300">
-                              {skill.name}
-                            </h4>
-                            <p className="text-sm text-gray-300 capitalize font-medium">
-                              {skill.category}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Skill Level Bar */}
-                        <div className="space-y-2">
-                          <div className="flex justify-between items-center">
-                            <span className="text-xs font-medium text-gray-300">
-                              Proficiency
-                            </span>
-                            <span className="text-xs font-bold text-blue-400">
-                              {skill.level}%
-                            </span>
-                          </div>
-                          <div className="w-full bg-border rounded-full h-2 overflow-hidden">
-                            <div
-                              className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-1000 ease-out"
-                              style={{
-                                width: `${skill.level}%`,
-                                animationDelay: `${index * 100 + 300}ms`,
-                              }}
-                            ></div>
-                          </div>
-                        </div>
-
-                        {/* Hover Glow Effect */}
-                        <div
-                          className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/5 to-transparent 
-                                  opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                        ></div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category.id)}
+                    className={`cursor-pointer w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
+                      isActive
+                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
+                        : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    <IconComponent
+                      size={18}
+                      className={isActive ? "text-white" : "text-blue-400"}
+                    />
+                    <span className="flex-1">{category.name}</span>
+                    <span
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-slate-800 text-slate-400"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </section>
-      </motion.div>
-    );
+        </aside>
+
+        {/* Skills Cards Grid */}
+        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          {filteredSkills.map((skill) => {
+            const IconComponent = skillIcons[skill.name] || Code2;
+
+            return (
+              <motion.div
+                key={skill.name}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
+                className="group bg-slate-900/70 backdrop-blur-md rounded-2xl p-5 border border-slate-800/90 hover:border-blue-500/40 hover:bg-slate-900/90 transition-all duration-200"
+              >
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 transition-colors duration-200">
+                    <IconComponent size={20} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-white text-base truncate">
+                      {skill.name}
+                    </h4>
+                    <p className="text-xs text-slate-400 capitalize font-mono">
+                      {skill.category}
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono font-semibold text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
+                    {skill.level}%
+                  </span>
+                </div>
+
+                <div
+                  role="progressbar"
+                  aria-valuenow={skill.level}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${skill.name} proficiency`}
+                  className="w-full bg-slate-800 rounded-full h-2 overflow-hidden"
+                >
+                  <div
+                    className="h-full bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 rounded-full transition-all duration-700 ease-out"
+                    style={{ width: `${skill.level}%` }}
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </Section>
+  );
 };

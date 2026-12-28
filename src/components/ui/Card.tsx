@@ -1,18 +1,27 @@
-import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { motion } from "framer-motion";
+import { ReactNode } from "react";
 
 interface CardProps {
   children: ReactNode;
   className?: string;
   hover?: boolean;
+  onClick?: () => void;
 }
 
-export const Card = ({ children, className = '', hover = true }: CardProps) => { 
+export const Card = ({
+  children,
+  className = "",
+  hover = true,
+  onClick,
+}: CardProps) => {
   return (
     <motion.div
-      className={`bg-gradient-to-b from-gray-800/70 via-gray-800/50 to-gray-900/70 rounded-2xl p-6 border border-white/20 shadow-xl ${className}`}
-      whileHover={hover ? { y: -5, scale: 1.02 } : {}}
-      transition={{ duration: 0.3 }}
+      onClick={onClick}
+      className={`relative bg-slate-900/70 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-slate-800/90 shadow-xl shadow-black/20 transition-colors duration-300 ${
+        hover ? "hover:border-blue-500/35 hover:bg-slate-900/90" : ""
+      } ${className}`}
+      whileHover={hover ? { y: -4 } : undefined}
+      transition={{ duration: 0.22, ease: "easeOut" }}
     >
       {children}
     </motion.div>
