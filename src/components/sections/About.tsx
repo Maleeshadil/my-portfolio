@@ -77,24 +77,7 @@ export const About = () => {
               </div>
             </div>
 
-            <div className="space-y-4">
-              <motion.div
-                className="border-l-4 border-blue-500 pl-4"
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-              >
-                <h4 className="text-[1.125rem] font-semibold text-white">
-                  Bsc(Hons) In Software Engineering -TOP-UP
-                </h4>
-                <p className="text-blue-400 font-medium">
-                  Cardiff Metropolitan University(United Kingdom)
-                </p>
-                <span className="text-gray-400">ICTBT Campus</span>
-                <p className="text-gray-400">In progress-part time</p>
-              </motion.div>
-            </div>
+
 
             <div className="space-y-4 mt-3">
               <motion.div
